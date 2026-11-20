@@ -3,6 +3,10 @@
 通过 Terraform Action 执行一次性 Docker 容器，使用 Mihomo 内核检查配置。
 需要 Terraform 1.14+、`hashicorp/local` 2.9+ 和可用的 Docker daemon。
 
+通常不用直接调用本模块：`mihomo_config_generator` 已经把它接成子模块，
+由 `validate`（默认 `true`）控制，输出经过校验的 `config_content`。
+只有需要校验非 generator 产出的配置时，才按下面的方式单独引用。
+
 ```hcl
 module "validated_mihomo_config" {
   source = "../../homelab-terraform/modules/utils/mihomo_config_validator"

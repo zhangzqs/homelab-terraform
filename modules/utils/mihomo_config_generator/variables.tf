@@ -97,3 +97,15 @@ variable "log_level" {
     error_message = "log_level 必须是 silent/error/warning/info/debug 之一"
   }
 }
+
+variable "validate" {
+  description = "是否用 Mihomo 内核校验生成的配置。默认开启：校验失败会让 apply 报错，且不会发布无效配置"
+  type        = bool
+  default     = true
+}
+
+variable "mihomo_image" {
+  description = "校验用 Mihomo Docker 镜像，应与部署端内核版本保持一致"
+  type        = string
+  default     = "metacubex/mihomo:v1.19.28"
+}
