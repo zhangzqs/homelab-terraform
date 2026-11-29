@@ -102,6 +102,10 @@ locals {
     "external-doh-server" = "/dns-query"
   }
 
+  # tun 必须走顶层字段。listeners 下的 tun 不经过 parseTun，拿不到 inet4-address 默认值，
+  # 内核接口只有 fe80，auto-route 装不上路由，而 DNS 仍在返回 fake-ip，结果是整机断网
+  tun_config = { for k, v in { "tun" = var.tun } : k => v if v != null }
+
   # UI 三件套只在显式要求时才输出：写了 external-ui-url 的实例每次启动都会去下载面板，
   # 而 NixOS 模块用 -ext-ui 把面板目录指到只读的 store，下载必然失败（且无意义）
   external_ui_config = {

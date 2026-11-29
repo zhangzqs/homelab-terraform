@@ -79,6 +79,12 @@ variable "extra_rules_after" {
   default     = []
 }
 
+variable "tun" {
+  description = "顶层 tun 配置（对应 mihomo tun 字段）。必须写在顶层：listeners 下的 tun 只创建网络设备，不会补接口地址和路由，接管不了系统流量"
+  type        = any
+  default     = null
+}
+
 variable "listeners" {
   description = "监听器配置（完全自定义，对应 mihomo listeners 字段）"
   type        = any
