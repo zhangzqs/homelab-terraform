@@ -46,6 +46,16 @@ variable "external_controller" {
   default     = "127.0.0.1:9093"
 }
 
+variable "external_ui" {
+  description = "面板 UI：path 为本地目录，name 为其中的子目录名，url 为自动更新来源。默认什么都不写——由启动参数 -ext-ui 提供，或不用面板"
+  type = object({
+    path = optional(string)
+    name = optional(string)
+    url  = optional(string)
+  })
+  default = {}
+}
+
 variable "default_rule_target" {
   description = "MATCH 兜底规则的目标（通常是代理组名称或 DIRECT/REJECT）"
   type        = string
@@ -73,6 +83,27 @@ variable "listeners" {
   description = "监听器配置（完全自定义，对应 mihomo listeners 字段）"
   type        = any
   default     = []
+}
+
+variable "ipv6" {
+  description = "是否启用 IPv6，同时控制顶层 ipv6 与 dns.ipv6。默认关闭：没有 v6 出口时开着，每条连接都要先等一次 AAAA 超时"
+  type        = bool
+  default     = false
+}
+
+variable "profile_config" {
+  description = "profile 段（对应 mihomo profile 字段）。默认持久化面板里手选的节点与 fake-ip 映射，服务重启后不用重选"
+  type        = any
+  default = {
+    store-selected = true
+    store-fake-ip  = true
+  }
+}
+
+variable "dns_listen" {
+  description = "DNS 监听地址（对应 dns.listen）。默认只服务本机，避免在局域网里开一个开放解析器；要给局域网客户端当 DNS 时才传 0.0.0.0:53"
+  type        = string
+  default     = "127.0.0.1:53"
 }
 
 variable "dns_config" {

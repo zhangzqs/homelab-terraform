@@ -1,23 +1,14 @@
 locals {
   default_dns_config = merge(
-    { # 基础配置
+    {
       enable = true
-      listen = "0.0.0.0:53"
-
-      # 是否基于quic解析
+      listen = var.dns_listen
       prefer-h3 : false
-
-      # DNS 解析也要遵循路由策略
       respect-rules : true
-
-      # 是否启用系统Hosts文件解析
       use-system-hosts : false
-
-      # IPv6代理支持
-      ipv6 : true
+      ipv6 : var.ipv6
     },
-    { # DNS 配置
-
+    {
       # 全局兜底的DNS配置，当主 DNS 解析超时、失败、污染时，自动切换到这一组兜底，从上到下依次尝试
       default-nameserver = [
         "system",               # 优先调用 系统原生DNS（网卡配置的DNS）
@@ -103,15 +94,22 @@ locals {
     "geo-update-interval" = 24
 
     "log-level" = var.log_level
-    "ipv6"      = true
+    "ipv6"      = var.ipv6
+    "profile"   = var.profile_config
 
     "external-controller" = var.external_controller
 
-    "external-ui"      = "./ui"
-    "external-ui-name" = "xd"
-    "external-ui-url"  = "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip"
-
     "external-doh-server" = "/dns-query"
+  }
+
+  # UI 三件套只在显式要求时才输出：写了 external-ui-url 的实例每次启动都会去下载面板，
+  # 而 NixOS 模块用 -ext-ui 把面板目录指到只读的 store，下载必然失败（且无意义）
+  external_ui_config = {
+    for k, v in {
+      "external-ui"      = var.external_ui.path
+      "external-ui-name" = var.external_ui.name
+      "external-ui-url"  = var.external_ui.url
+    } : k => v if v != null
   }
 
   default_rule_providers = {

@@ -17,5 +17,5 @@ locals {
     "listeners" = var.listeners
   }
 
-  config_content = yamlencode(merge(local.static_config, local.dynamic_config))
+  config_content = yamlencode(merge(local.static_config, local.external_ui_config, local.dynamic_config))
 }
