@@ -37,7 +37,7 @@ locals {
     {
       # fake-ip 相关配置，黑名单模式，一些网站不参与fake-ip的解析
       enhanced-mode = "fake-ip"
-      fake-ip-filter = [
+      fake-ip-filter = concat([
         "*.lan",
         "*.local",
         "*.arpa",
@@ -48,7 +48,7 @@ locals {
         "localhost.ptlogin2.qq.com",
         "*.msftncsi.com",
         "www.msftconnecttest.com",
-      ]
+      ], var.extra_fake_ip_filter)
       fake-ip-filter-mode : "blacklist"
       fake-ip-range : "198.18.0.1/16"
     },

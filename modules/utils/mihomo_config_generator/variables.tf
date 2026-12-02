@@ -118,6 +118,12 @@ variable "dns_config" {
   default     = {}
 }
 
+variable "extra_fake_ip_filter" {
+  description = "追加到默认 fake-ip 黑名单的域名"
+  type        = list(string)
+  default     = []
+}
+
 variable "hosts" {
   description = "静态域名解析映射（对应 Mihomo 顶层 hosts 字段）"
   type        = any
