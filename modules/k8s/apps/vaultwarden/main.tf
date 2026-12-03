@@ -7,7 +7,7 @@ module "app" {
 
   app_name        = "vaultwarden"
   namespace       = "vaultwarden"
-  container_image = "vaultwarden/server:1.37.1"
+  container_image = "vaultwarden/server:1.37.5"
 
   container_ports = [
     {
