@@ -27,7 +27,7 @@ resource "kubernetes_persistent_volume_claim_v1" "aria2_downloads" {
   }
 
   spec {
-    access_modes       = ["ReadWriteMany"]
+    access_modes       = ["ReadWriteOnce"]
     storage_class_name = var.pvc_storage_class_name
 
     resources {

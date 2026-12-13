@@ -3,7 +3,7 @@
   var host = window.location.hostname;
   var protocol = window.location.protocol === "https:" ? "https" : "http";
   var port = window.location.port || (protocol === "https" ? "443" : "80");
-  var encodedSecret = "${aria2_rpc_secret_base64}";
+  var secret = "${rpc_secret_base64}";
   var defaultOptions = {
     language: ((navigator.language || "en").split("-")[0] || "en").toLowerCase(),
     theme: "light",
@@ -19,7 +19,7 @@
     protocol: protocol,
     httpMethod: "POST",
     rpcRequestHeaders: "",
-    secret: encodedSecret,
+    secret: secret,
     extendRpcServers: [],
     webSocketReconnectInterval: 5000,
     globalStatRefreshInterval: 1000,
@@ -72,8 +72,8 @@
       changed = true;
     }
 
-    if (options.secret !== encodedSecret) {
-      options.secret = encodedSecret;
+    if (options.secret !== secret) {
+      options.secret = secret;
       changed = true;
     }
   }

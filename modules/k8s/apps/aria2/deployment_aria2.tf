@@ -3,7 +3,6 @@ resource "kubernetes_deployment_v1" "aria2" {
     kubernetes_namespace_v1.namespace,
     kubernetes_persistent_volume_claim_v1.aria2_config,
     kubernetes_persistent_volume_claim_v1.aria2_downloads,
-    kubernetes_config_map_v1.aria2_config,
   ]
 
   metadata {
@@ -17,6 +16,10 @@ resource "kubernetes_deployment_v1" "aria2" {
   spec {
     replicas = 1
 
+    strategy {
+      type = "Recreate"
+    }
+
     selector {
       match_labels = {
         app = local.aria2_app_name
@@ -26,7 +29,7 @@ resource "kubernetes_deployment_v1" "aria2" {
     template {
       metadata {
         annotations = {
-          "checksum/aria2-config" = sha256(jsonencode(kubernetes_config_map_v1.aria2_config.data))
+          "checksum/aria2-config" = tostring(kubernetes_secret_v1.aria2_config.data_wo_revision)
         }
 
         labels = {
@@ -115,8 +118,8 @@ resource "kubernetes_deployment_v1" "aria2" {
         volume {
           name = "aria2-runtime-config"
 
-          config_map {
-            name = kubernetes_config_map_v1.aria2_config.metadata[0].name
+          secret {
+            secret_name = kubernetes_secret_v1.aria2_config.metadata[0].name
           }
         }
       }

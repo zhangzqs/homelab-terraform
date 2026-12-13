@@ -25,6 +25,7 @@ resource "kubernetes_deployment_v1" "aria_ng" {
       metadata {
         annotations = {
           "checksum/aria-ng-proxy" = sha256(jsonencode(kubernetes_config_map_v1.aria_ng_proxy.data))
+          "checksum/aria2-config"  = tostring(kubernetes_secret_v1.aria2_config.data_wo_revision)
         }
 
         labels = {
@@ -51,9 +52,10 @@ resource "kubernetes_deployment_v1" "aria_ng" {
           }
 
           volume_mount {
-            name       = "aria-ng-proxy-config"
+            name       = "aria-ng-rpc-config"
             mount_path = "/usr/share/nginx/html/aria-ng-default-rpc.js"
             sub_path   = "aria-ng-default-rpc.js"
+            read_only  = true
           }
         }
 
@@ -74,6 +76,19 @@ resource "kubernetes_deployment_v1" "aria_ng" {
 
           config_map {
             name = kubernetes_config_map_v1.aria_ng_proxy.metadata[0].name
+          }
+        }
+
+        volume {
+          name = "aria-ng-rpc-config"
+
+          secret {
+            secret_name = kubernetes_secret_v1.aria2_config.metadata[0].name
+
+            items {
+              key  = "aria-ng-default-rpc.js"
+              path = "aria-ng-default-rpc.js"
+            }
           }
         }
       }

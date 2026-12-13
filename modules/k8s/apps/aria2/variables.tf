@@ -56,9 +56,20 @@ variable "aria2_downloads_storage_size" {
 }
 
 variable "aria2_rpc_secret" {
-  description = "aria2 RPC 密钥"
+  description = "写入 Kubernetes Secret 的 aria2 RPC 密钥"
   type        = string
   sensitive   = true
+  ephemeral   = true
+
+  validation {
+    condition     = can(regex("^[^\\s]+$", var.aria2_rpc_secret))
+    error_message = "RPC 密钥不能为空或包含空白字符。"
+  }
+}
+
+variable "aria2_rpc_secret_revision" {
+  description = "只写 RPC 密钥版本，轮换时递增"
+  type        = number
 }
 
 variable "aria2_disk_cache" {
