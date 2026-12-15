@@ -13,6 +13,16 @@ variable "gateway_namespace" {
   type        = string
 }
 
+variable "resource_requests" {
+  description = "Immich 各组件的容器资源请求"
+  type = object({
+    server           = optional(map(string), {})
+    postgres         = optional(map(string), {})
+    machine_learning = optional(map(string), {})
+  })
+  default = {}
+}
+
 variable "storage" {
   description = "照片库和 PostgreSQL 的 PVC 存储类及容量"
   type = object({

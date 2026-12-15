@@ -68,11 +68,23 @@ resource "helm_release" "immich" {
           strategy = "Recreate"
           containers = {
             main = {
+              resources = { requests = var.resource_requests.server }
               probes = {
                 startup   = { spec = { timeoutSeconds = 5 } }
                 readiness = { spec = { timeoutSeconds = 5 } }
                 liveness  = { spec = { timeoutSeconds = 5, failureThreshold = 6 } }
               }
+            }
+          }
+        }
+      }
+    }
+    machine-learning = {
+      controllers = {
+        main = {
+          containers = {
+            main = {
+              resources = { requests = var.resource_requests.machine_learning }
             }
           }
         }
