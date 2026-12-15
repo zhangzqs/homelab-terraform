@@ -1,4 +1,8 @@
 resource "kubernetes_deployment_v1" "aria_ng" {
+  lifecycle {
+    ignore_changes = [spec[0].template[0].metadata[0].annotations["kubectl.kubernetes.io/restartedAt"]]
+  }
+
   depends_on = [
     kubernetes_namespace_v1.namespace,
     kubernetes_config_map_v1.aria_ng_proxy,

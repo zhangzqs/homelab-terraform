@@ -36,6 +36,10 @@ resource "kubernetes_config_map_v1" "homepage" {
 }
 
 resource "kubernetes_deployment_v1" "homepage" {
+  lifecycle {
+    ignore_changes = [spec[0].template[0].metadata[0].annotations["kubectl.kubernetes.io/restartedAt"]]
+  }
+
   depends_on = [kubernetes_cluster_role_binding_v1.homepage]
 
   metadata {
