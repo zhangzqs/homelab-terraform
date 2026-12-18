@@ -12,7 +12,7 @@ module "validated_mihomo_config" {
   source = "../../homelab-terraform/modules/utils/mihomo_config_validator"
 
   config_content = module.mihomo_config.config_content
-  mihomo_image   = "metacubex/mihomo:v1.19.28" # 可选，默认值相同
+  mihomo_image   = "metacubex/mihomo:v1.19.35" # 可选，默认值相同
 }
 
 resource "local_file" "config" {
@@ -28,7 +28,7 @@ output "config_content" {
 | 输入 | 说明 |
 | --- | --- |
 | `config_content` | 必填，待校验的 YAML 配置字符串 |
-| `mihomo_image` | 可选，默认 `metacubex/mihomo:v1.19.28`，应与部署端内核一致 |
+| `mihomo_image` | 可选，默认 `metacubex/mihomo:v1.19.35`，应与部署端内核一致 |
 
 输出 `config_content` 依赖校验完成，可直接用于文件、部署模块或 root output。
 多份配置可在调用模块时使用 `for_each`。
