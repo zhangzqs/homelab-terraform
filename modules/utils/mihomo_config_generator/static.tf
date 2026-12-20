@@ -19,8 +19,8 @@ locals {
       ]
       # 绝大多数域名的默认解析服务器（直连流量默认走这里）。
       nameserver = [
-        "https://doh.pub/dns-query",        # DoH 加密DNS（国内公共纯净DoH）
-        "https://dns.alidns.com/dns-query", # 阿里 DoH 加密DNS
+        "https://doh.pub/dns-query#DIRECT",        # DoH 加密DNS（国内公共纯净DoH）
+        "https://dns.alidns.com/dns-query#DIRECT", # 阿里 DoH 加密DNS
       ]
 
       # 直连流量专属 DNS（被规则判定为直连的域名，优先用这组）
@@ -29,9 +29,9 @@ locals {
 
       # 被路由规则判定为 走代理（Proxy / 代理组） 的域名，强制使用这组 DNS 解析，不再走全局 nameserver。
       proxy-server-nameserver = [
-        "https://doh.pub/dns-query",
-        "https://dns.alidns.com/dns-query",
-        "tls://223.5.5.5",
+        "https://doh.pub/dns-query#DIRECT",
+        "https://dns.alidns.com/dns-query#DIRECT",
+        "tls://223.5.5.5#DIRECT",
       ]
     },
     {
@@ -43,7 +43,7 @@ locals {
         "*.arpa",
         "time.*.com",
         "ntp.*.com",
-        "time.*.com",
+        "+.pool.ntp.org",
         "+.market.xiaomi.com",
         "localhost.ptlogin2.qq.com",
         "*.msftncsi.com",
@@ -77,9 +77,6 @@ locals {
         HTTP = {
           ports                = [80, "8080-8880"]
           override-destination = true
-        }
-        TLS = {
-          ports = [443, 8443]
         }
       }
     }
@@ -169,6 +166,8 @@ locals {
   }
   default_rules = [
     "DOMAIN-SUFFIX,bing.com,DIRECT",
+    "DOMAIN-SUFFIX,bing.net,DIRECT",
+    "DOMAIN-SUFFIX,idqqimg.com,DIRECT",
     "RULE-SET,apple-proxy,${var.overseas_proxy_name}",
     "RULE-SET,apple-direct,DIRECT",
     "RULE-SET,cn,DIRECT",
@@ -177,7 +176,5 @@ locals {
     "RULE-SET,telegram,${var.overseas_proxy_name}",
     "RULE-SET,lan,DIRECT",
     "GEOIP,CN,DIRECT",
-    "DOMAIN-SUFFIX,openai.com,${var.overseas_proxy_name}",
-    "DOMAIN-SUFFIX,chatgpt.com,${var.overseas_proxy_name}",
   ]
 }
